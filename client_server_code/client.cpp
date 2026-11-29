@@ -1,3 +1,4 @@
+cat << 'EOF' > client.cpp
 #include <iostream>
 #include <arpa/inet.h>
 #include <unistd.h>
@@ -8,21 +9,13 @@ using namespace std;
 
 int main()
 {
-	///////////////////////// COMMON PART IN BOTH CLIENT AND SERVER //////////////////////////
+	int socket_fd = socket(AF_INET, SOCK_STREAM, 0);
 
-	// Define a general socket (no children sockets in the client, they are only for servers).
-	int socket_fd = socket(AF_INET, SOCK_STREAM, 0); //use IPv4 and TCP (not UDP).
-	
-	// Define the IP address that this socket is tied to (it is tied to the same IP as
-	// this machine, so no need to state its IP explicitly but AF_INET means to use IPv4)
 	sockaddr_in serverAddress;
 	serverAddress.sin_family = AF_INET;
 	serverAddress.sin_port = htons(8080);
 	serverAddress.sin_addr.s_addr = INADDR_ANY;
 
-	//////////////////////////////////////////////////////////////////////////////////////////
-
-	// sending connection request
 	if (connect(socket_fd, (struct sockaddr*)&serverAddress, sizeof(serverAddress)) < 0) {
 		cout << "Connection failed." << endl;
 		close(socket_fd);
@@ -31,13 +24,11 @@ int main()
 
 	cout << ". You speak first." << endl;
 
-	// Step 1: Send Pre-Shared Key (PSK) password to server
 	string password;
 	cout << "Please write your password: ";
 	getline(cin, password);
 	send(socket_fd, password.c_str(), password.length(), 0);
 
-	// Step 2: Alternating duplex chat
 	char buffer[1024] = {0};
 	while (true) {
 		string message;
@@ -67,8 +58,7 @@ int main()
 		}
 	}
 
-	// closing socket
 	close(socket_fd);
-
 	return 0;
 }
+EOF
