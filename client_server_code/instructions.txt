@@ -1,0 +1,6 @@
+Those code files are meant to run on a linux-based OS.
+Compile the server by: g++ server.cpp -o server.out
+Compile the client by: g++ client.cpp -o client.out
+
+Run the server.out first in a separate terminal.
+Run the client.out second in another separate terminal.
