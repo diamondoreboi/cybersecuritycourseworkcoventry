@@ -1,0 +1,17 @@
+{
+  "name": "secure-chat-m3",
+  "version": "1.0.0",
+  "description": "Milestone 3 secure chat web application",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "pg": "^8.11.5"
+  }
+}
